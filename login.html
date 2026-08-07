@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VCRP | Admin Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container narrow">
+    <section class="card">
+      <p class="eyebrow">VCRP • ADMIN PANEL</p>
+      <h1>Authorised Login</h1>
+      <p class="muted">Only authorised reviewers may access complaints.</p>
+
+      <form id="loginForm">
+        <label>Email
+          <input id="email" type="email" required>
+        </label>
+        <label>Password
+          <input id="password" type="password" required>
+        </label>
+        <button class="button" type="submit">Sign In</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

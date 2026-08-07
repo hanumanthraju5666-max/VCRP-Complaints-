@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VCRP | Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container wide">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">VCRP • PRIVATE ADMIN PANEL</p>
+        <h1>Complaints</h1>
+      </div>
+      <button id="logout" class="button secondary">Sign Out</button>
+    </section>
+
+    <section class="card">
+      <div class="filters">
+        <input id="search" placeholder="Search player, ID or complaint...">
+        <select id="statusFilter">
+          <option value="ALL">All statuses</option>
+          <option>Pending</option>
+          <option>Under Review</option>
+          <option>Resolved</option>
+          <option>Rejected</option>
+        </select>
+        <button id="refresh" class="button secondary">Refresh</button>
+      </div>
+    </section>
+
+    <section id="complaints" class="complaints"></section>
+    <p id="dashboardMessage" class="message"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

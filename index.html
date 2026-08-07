@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VCRP | Player Complaints</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card hero">
+      <div>
+        <p class="eyebrow">VCRP • COMPLAINT SYSTEM</p>
+        <h1>Submit a Complaint</h1>
+        <p class="muted">Provide clear information and evidence. Your complaint will be reviewed by authorised staff.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <form id="complaintForm">
+        <div class="grid">
+          <label>Your Name / ID
+            <input id="reporter" required maxlength="80" placeholder="e.g. Hemanth_123">
+          </label>
+          <label>Reported Player / ID
+            <input id="reported" required maxlength="80" placeholder="e.g. Player_456">
+          </label>
+        </div>
+
+        <label>Complaint Category
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option>RDM / VDM</option>
+            <option>Rule Violation</option>
+            <option>Admin Abuse</option>
+            <option>Harassment / Misconduct</option>
+            <option>Scam / Fraud</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label>Incident Date & Time
+          <input id="incidentTime" type="datetime-local" required>
+        </label>
+
+        <label>Complaint Details
+          <textarea id="details" required maxlength="5000" rows="7" placeholder="Explain what happened clearly..."></textarea>
+        </label>
+
+        <label>Evidence Link
+          <input id="evidence" type="url" maxlength="1000" placeholder="https://...">
+          <small class="muted">Use a share link for screenshots/videos. Do not upload private information.</small>
+        </label>
+
+        <button class="button" type="submit">Submit Complaint</button>
+        <p id="message" class="message"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
