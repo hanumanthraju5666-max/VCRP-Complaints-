@@ -4,19 +4,20 @@ const message = document.getElementById("message");
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   message.textContent = "Submitting...";
+  message.className = "message";
 
-  const { error } = await supabaseClient.from("complaints").insert({
-    reporter_name: document.getElementById("reporter").value.trim(),
-    reported_player: document.getElementById("reported").value.trim(),
-    category: document.getElementById("category").value,
-    incident_time: document.getElementById("incidentTime").value,
-    details: document.getElementById("details").value.trim(),
-    evidence_url: document.getElementById("evidence").value.trim() || null
+  const { error } = await supabaseClient.from("Complaints").insert({
+    "Name": document.getElementById("reporter").value.trim(),
+    "Reported player": document.getElementById("reported").value.trim(),
+    "Category": document.getElementById("category").value,
+    "Incident Date": document.getElementById("incidentTime").value,
+    "Details": document.getElementById("details").value.trim(),
+    "Evidence link": document.getElementById("evidence").value.trim() || null
   });
 
   if (error) {
     console.error(error);
-    message.textContent = "Could not submit the complaint. Please try again.";
+    message.textContent = `Could not submit complaint: ${error.message}`;
     message.className = "message error";
     return;
   }
